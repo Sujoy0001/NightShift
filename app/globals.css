@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Noto+Sans+Devanagari:wght@800;900&family=Rozha+One&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-syne: 'Syne', sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Rozha One', serif;
+}
+
+.font-latenight {
+  font-family: var(--font-syne), var(--font-outfit), sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.font-hindi {
+  font-family: var(--font-devanagari);
+  font-weight: 900;
+}
+
+
+
+
+body {
+  font-family: var(--font-outfit);
+  background-color: #08080c;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+button, a, input[type="button"], input[type="submit"], [role="button"], input[type="range"] {
+  cursor: pointer !important;
+}
+
+
+/* Glassmorphism Styles matching reference photo */
+.glass-dock {
+  background: rgba(28, 28, 35, 0.45);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-panel {
+  background: rgba(18, 18, 24, 0.75);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Rotating vinyl album art */
+.animate-spin-slow {
+  animation: spin 14s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulsing live dot */
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+    box-shadow: 0 0 4px rgba(34, 197, 94, 0.4);
+  }
+}
+
+.animate-live-pulse {
+  animation: live-pulse 2s infinite ease-in-out;
+}
+
+/* Custom Seek Slider */
+input[type="range"].slider-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].slider-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].slider-seek::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* Text glow & animations */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.text-glow {
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+
+.text-glow-hindi {
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.85), 0 0 60px rgba(255, 100, 100, 0.2);
+}
