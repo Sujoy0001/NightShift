@@ -52,3 +52,4 @@ Desktop.ini
 # OS generated files
 *.swp
 *.swo
+node_modules
