@@ -26,10 +26,10 @@ export default function Home() {
 
   // Active track info synced live from YouTube Music playlist
   const [activeTrackInfo, setActiveTrackInfo] = useState<Track>({
-    id: "5qap5aO4i9A",
-    title: "Mujhse Mohabbat Ka Izhaar Karta",
-    artist: "Satrang Music Official",
-    thumbnail: "/bg2.jpg",
+    id: "",
+    title: "NightShift Lo-Fi Radio",
+    artist: "Click Play to Listen",
+    thumbnail: "/default_disk.svg",
   });
 
   const engineRef = useRef<YouTubeEngineRef>(null);

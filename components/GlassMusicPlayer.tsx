@@ -58,7 +58,7 @@ export default function GlassMusicPlayer({
             style={{ animationPlayState: isPlaying ? "running" : "paused" }}
           >
             <Image
-              src={currentTrack.thumbnail || "/default_bg.jpg"}
+              src={currentTrack.thumbnail || "/default_disk.svg"}
               alt={currentTrack.title}
               fill
               className="h-full w-full object-cover"
