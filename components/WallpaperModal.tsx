@@ -12,56 +12,12 @@ interface WallpaperModalProps {
 }
 
 export const PRESET_WALLPAPERS = [
-  {
-    id: "wb1",
-    name: "Focus Setup",
-    url: "/wb1.jpg",
-  },
-  {
-    id: "wb2",
-    name: "BMW M4 Competition",
-    url: "/wb2.jpg",
-  },
-  {
-    id: "wb3",
-    name: "Hiromi Higuruma",
-    url: "/wb3.jpg",
-  },
-  {
-    id: "wb4",
-    name: "Porsche GT3 RS",
-    url: "/wb4.jpg",
-  },
-  {
-    id: "wb5",
-    name: "The Batman Red Glitch",
-    url: "/wb5.jpg",
-  },
-  {
-    id: "wb6",
-    name: "Porsche 911 Specs",
-    url: "/wb6.jpg",
-  },
-  {
-    id: "wp9",
-    name: "Lionel Messi World Cup",
-    url: "/wp9.jpg",
-  },
-  {
-    id: "bg1",
-    name: "Dark Minimalist Glow",
-    url: "/bg1.jpg",
-  },
-  {
-    id: "bg2",
-    name: "Rainy Tokyo Street",
-    url: "/bg2.jpg",
-  },
-  {
-    id: "default_bg",
-    name: "Cozy Coding Room",
-    url: "/default_bg.jpg",
-  },
+  { id: "wb1", url: "/wb1.jpg" },
+  { id: "wb2", url: "/wb2.jpg" },
+  { id: "wb3", url: "/wb3.jpg" },
+  { id: "wb4", url: "/wb4.jpg" },
+  { id: "wb5", url: "/wb5.jpg" },
+  { id: "wb6", url: "/wb6.jpg" },
 ];
 
 export default function WallpaperModal({
@@ -104,7 +60,7 @@ export default function WallpaperModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-lg animate-fade-in">
-      <div className="glass-panel w-full max-w-2xl rounded-[32px] p-6 relative flex flex-col space-y-4 border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div className="glass-panel w-full max-w-lg rounded-[32px] p-6 relative flex flex-col space-y-4 border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -114,7 +70,7 @@ export default function WallpaperModal({
             </div>
             <div>
               <h3 className="text-base font-extrabold text-white tracking-wide">Theme Wallpapers</h3>
-              <p className="text-xs text-white/60">Select from your chosen wallpapers or upload a custom image</p>
+              <p className="text-xs text-white/60">Select from 6 preset themes or upload your custom image</p>
             </div>
           </div>
           <button
@@ -125,16 +81,16 @@ export default function WallpaperModal({
           </button>
         </div>
 
-        {/* Gallery Grid */}
+        {/* Gallery Grid of 6 Presets */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <h4 className="text-xs uppercase font-bold text-amber-300 tracking-widest">
-              Curated Theme Wallpapers
+              Wallpapers
             </h4>
-            <span className="text-[10px] font-mono text-white/50">10 Presets</span>
+            <span className="text-[10px] font-mono text-white/50">6 Themes</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {PRESET_WALLPAPERS.map((wp) => {
               const isSelected = currentBg === wp.url;
               return (
@@ -144,24 +100,21 @@ export default function WallpaperModal({
                     onSelectBg(wp.url);
                     onClose();
                   }}
-                  className={`relative aspect-[16/10] rounded-xl overflow-hidden cursor-pointer border-2 transition-all group ${
+                  className={`relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all group ${
                     isSelected
                       ? "border-amber-400 ring-4 ring-amber-400/30 scale-105"
-                      : "border-white/10 hover:border-white/40"
+                      : "border-white/15 hover:border-white/40"
                   }`}
                 >
                   <Image
                     src={wp.url}
-                    alt={wp.name}
+                    alt="Wallpaper Theme"
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-1.5">
-                    <span className="text-[10px] font-semibold text-white truncate">{wp.name}</span>
-                  </div>
                   {isSelected && (
-                    <div className="absolute top-1.5 right-1.5 p-0.5 bg-amber-400 text-black rounded-full shadow-md">
-                      <Check className="w-3 h-3 stroke-[3]" />
+                    <div className="absolute top-2 right-2 p-1 bg-amber-400 text-black rounded-full shadow-md z-10">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                   )}
                 </div>
