@@ -18,8 +18,7 @@ export default function Home() {
   const [duration, setDuration] = useState(0);
 
   // Background artwork theme state
-  const [currentBg, setCurrentBg] = useState("/default_bg.jpg");
-
+  const [currentBg, setCurrentBg] = useState("/wb1.jpg");
 
   // Modals state
   const [isWallpaperOpen, setIsWallpaperOpen] = useState(false);
@@ -53,7 +52,6 @@ export default function Home() {
     setIsPlaying(true);
   };
 
-
   const handleToggleMute = () => {
     setIsMuted(!isMuted);
   };
@@ -84,22 +82,20 @@ export default function Home() {
       <div className="absolute inset-0 z-0">
         <Image
           src={currentBg}
-          alt="Late Night Coding Background Artwork"
+          alt="NightShift Background Artwork"
           fill
           priority
-          className="object-cover object-center transition-all duration-700 filter brightness-[0.88] contrast-[1.05]"
+          className="object-cover object-center transition-all duration-700"
         />
-        {/* Vignette Overlay for Warm contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 pointer-events-none" />
       </div>
 
-      {/* Clean Top Bar (Time Clock + Ambience & Themes Action Buttons) */}
+      {/* Top Left Glass Action Buttons & Controls */}
       <TopBar
         onOpenWallpaperModal={() => setIsWallpaperOpen(true)}
         onOpenAmbienceModal={() => setIsAmbienceOpen(true)}
       />
 
-      {/* Central Bold Typography "latenight coding" */}
+      {/* Center Section: Liquid Glass Clock (09:12:25) + Main Text "नाइटशिफ्ट" */}
       <HeroTitle />
 
       {/* Bottom Apple Glass Music Dock */}
@@ -116,7 +112,8 @@ export default function Home() {
         onToggleMute={handleToggleMute}
       />
 
-      {/* YouTube Audio Engine streaming your playlist PLB8a_yy0SUuw */}
+
+      {/* YouTube Audio Engine streaming playlist PLB8a_yy0SUuw */}
       <YouTubeAudioEngine
         ref={engineRef}
         playlistId={USER_PLAYLIST_ID}
@@ -134,7 +131,7 @@ export default function Home() {
         onPlaylistTrackChange={handlePlaylistTrackChange}
       />
 
-      {/* Wallpaper Themes Modal */}
+      {/* Wallpaper Themes Modal with 10 Presets */}
       <WallpaperModal
         isOpen={isWallpaperOpen}
         onClose={() => setIsWallpaperOpen(false)}
@@ -150,3 +147,4 @@ export default function Home() {
     </main>
   );
 }
+

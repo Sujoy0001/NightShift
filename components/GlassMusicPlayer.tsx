@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Music2 } from "lucide-react";
 import Image from "next/image";
 
 export interface Track {
@@ -45,91 +45,91 @@ export default function GlassMusicPlayer({
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
-      {/* Apple Glass Floating Pill */}
-      <div className="glass-dock rounded-[30px] p-3 sm:p-3.5 flex items-center justify-between space-x-3.5 shadow-2xl">
+    <div className="fixed bottom-[6vh] sm:bottom-[8vh] left-1/2 -translate-x-1/2 z-40 w-full max-w-xl px-4 sm:px-6 select-none">
+      {/* saloon.wtf Floating Glass Pill Music Dock */}
+      <div className="group relative flex items-center gap-3.5 sm:gap-4 rounded-full p-2.5 sm:p-3 pr-4 sm:pr-5 bg-white/10 backdrop-blur-2xl backdrop-saturate-150 border border-white/20 shadow-[0_8px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]">
         
-        {/* Left: Realistic Spinning Vinyl Record */}
-        <div className="relative group shrink-0">
+        {/* Left: Full Round Circular Album Cover Artwork Image */}
+        <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0">
           <div
-            className={`w-13 h-13 sm:w-14 sm:h-14 rounded-full overflow-hidden relative border border-white/30 shadow-xl ${
+            className={`h-full w-full overflow-hidden rounded-full shadow-lg ring-1 ring-white/25 border border-white/25 relative transition-transform duration-300 group-hover:scale-105 ${
               isPlaying ? "animate-spin-slow" : ""
             }`}
+            style={{ animationPlayState: isPlaying ? "running" : "paused" }}
           >
-            {/* Vinyl Disc Realistic Grooves & Radial Texture */}
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,#1e1e2a_0%,#09090e_35%,#181826_50%,#050508_68%,#161622_85%,#000000_100%)]">
-              {/* Specular Reflective Light Arc */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none" />
-            </div>
+            <Image
+              src={currentTrack.thumbnail || "/default_bg.jpg"}
+              alt={currentTrack.title}
+              fill
+              className="h-full w-full object-cover"
+            />
+            
+            {/* Glossy Polish Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/30 pointer-events-none" />
 
-            {/* Inner Album Label Sticker Artwork */}
-            <div className="absolute inset-2.5 rounded-full overflow-hidden border border-white/25 shadow-inner">
-              <Image
-                src={currentTrack.thumbnail || "/default_bg.jpg"}
-                alt={currentTrack.title}
-                fill
-                className="object-cover"
-              />
-            </div>
-
-            {/* Center Vinyl Spindle Hole */}
-            <div className="absolute inset-0 m-auto w-3.5 h-3.5 rounded-full bg-neutral-900 border border-white/40 z-10 flex items-center justify-center shadow-inner">
-              <div className="w-1 h-1 rounded-full bg-white/90" />
-            </div>
+            {isPlaying && (
+              <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px] flex items-center justify-center">
+                <Music2 className="w-5 h-5 text-amber-300 animate-pulse" />
+              </div>
+            )}
           </div>
-
-          {/* Ambient Reactive Glow */}
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-amber-500/30 to-cyan-500/30 blur-md -z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
+          
+          {/* Ambient Glow behind image */}
+          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-amber-500/30 to-purple-500/30 blur-md -z-10 opacity-70" />
         </div>
 
-        {/* Middle: Track Title, Artist & Progress Bar */}
-        <div className="flex-1 min-w-0 flex flex-col justify-center space-y-1">
-          <div className="flex items-center justify-between pr-1">
-            <div className="min-w-0 pr-2">
-              <h3 className="text-xs sm:text-sm font-semibold text-white truncate leading-tight tracking-wide">
-                {currentTrack.title}
-              </h3>
-              <p className="text-[11px] text-white/60 truncate font-normal">
-                {currentTrack.artist}
-              </p>
-            </div>
-            <span className="text-[10px] sm:text-[11px] font-mono text-white/70 shrink-0">
-              {formatTime(currentTime)} / {formatTime(duration)}
-            </span>
-          </div>
+        {/* Middle: Title, Artist & Progress Bar */}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm sm:text-[15px] font-semibold text-white drop-shadow-sm leading-tight">
+            {currentTrack.title}
+          </p>
+          <p className="truncate text-xs sm:text-[13px] text-white/70 mt-0.5 font-normal">
+            {currentTrack.artist}
+          </p>
 
           {/* Interactive Seek Bar */}
-          <div className="relative flex items-center cursor-pointer py-1">
-            <input
-              type="range"
-              min={0}
-              max={duration || 100}
-              value={currentTime || 0}
-              onChange={(e) => onSeek(Number(e.target.value))}
-              className="slider-seek w-full accent-white cursor-pointer z-10"
-            />
-            <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-white rounded-full pointer-events-none"
-              style={{ width: `${progressPercent}%` }}
-            />
+          <div className="mt-1.5 sm:mt-2">
+            <div className="group/bar relative h-3.5 w-full cursor-pointer flex items-center">
+              <input
+                type="range"
+                min={0}
+                max={duration || 100}
+                value={currentTime || 0}
+                onChange={(e) => onSeek(Number(e.target.value))}
+                className="slider-seek w-full accent-white cursor-pointer z-10 opacity-0"
+              />
+              <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/20 pointer-events-none">
+                <div
+                  className="h-full rounded-full bg-white/90"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+              <div
+                className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-0 shadow transition-opacity group-hover/bar:opacity-100 pointer-events-none"
+                style={{ left: `${progressPercent}%` }}
+              />
+            </div>
+            <div className="mt-0.5 text-left text-[11px] tabular-nums text-white/60 font-mono">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </div>
           </div>
         </div>
 
-        {/* Right: Controls (Previous/Back, Play/Pause, Next, Mute) */}
-        <div className="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
-          {/* Previous Track Button */}
+        {/* Right: Controls (Previous, Play/Pause, Next, Mute) */}
+        <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
           <button
+            type="button"
             onClick={onPrevTrack}
-            className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
-            title="Previous Track"
+            className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
+            title="Previous track"
           >
             <SkipBack className="w-4 h-4 fill-current" />
           </button>
 
-          {/* Play / Pause Circular White Button */}
           <button
+            type="button"
             onClick={onPlayPause}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-black flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full bg-white text-black shadow-lg transition hover:scale-105 active:scale-95 cursor-pointer border border-white/40"
             title={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying ? (
@@ -139,28 +139,29 @@ export default function GlassMusicPlayer({
             )}
           </button>
 
-          {/* Next Track Button */}
           <button
+            type="button"
             onClick={onNextTrack}
-            className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
-            title="Next Track"
+            className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
+            title="Next track"
           >
             <SkipForward className="w-4 h-4 fill-current" />
           </button>
 
-          {/* Mute / Unmute Button */}
           <button
+            type="button"
             onClick={onToggleMute}
-            className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
             title={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              <VolumeX className="w-4 h-4 text-red-400" />
+              <VolumeX className="w-4 h-4 text-rose-400" />
             ) : (
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="w-4 h-4 text-white" />
             )}
           </button>
         </div>
+
       </div>
     </div>
   );
